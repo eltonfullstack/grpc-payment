@@ -1,0 +1,66 @@
+syntax = "proto3";
+
+package payment.v1;
+
+option go_package = "paymentgrpc/gen/payment/v1;paymentv1";
+import "google/protobuf/timestamp.proto";
+
+service PaymentService {
+    rpc CreatePayment(CreatePaymentRequest)
+        returns (PaymentResponse);
+
+    rpc GetPayment(GetPaymentRequest)
+        returns (PaymentResponse);
+
+    rpc ListPayments(ListPaymentRequest)
+        returns (ListPaymentsResponse);
+
+    rpc GetPaymentHistory(GetPaymentHistoryRequest)
+        returns (GetPaymentHistoryResponse);
+}
+
+message Payment {
+    string id = 1;
+    string order_id = 2;
+    int64 amount = 3;
+    string payment_method = 4;
+    string status = 5;
+    google.protobuf.Timestamp created_at = 6;
+    google.protobuf.Timestamp updated_at = 7;
+}
+
+message CreatePaymentRequest {
+    string order_id = 1;
+    int64 amount = 2;
+    string payment_method = 3;
+}
+
+message GetPaymentRequest {
+    string id = 1;
+}
+
+message PaymentResponse {
+    Payment payment = 1;
+}
+
+message ListPaymentRequest {}
+
+message ListPaymentsResponse {
+    repeated Payment payments = 1; // repeated Significa que o campo pode conter vários elementos do mesmo tipo. 
+}
+
+message GetPaymentHistoryRequest {
+    string payment_id = 1;
+}
+
+message PaymentHistoryItem {
+    string id = 1;
+    string payment_id = 2;
+    string event = 3;
+    string status = 4;
+    google.protobuf.Timestamp created_at = 5;
+}
+
+message GetPaymentHistoryResponse {
+    repeated PaymentHistoryItem history = 1;
+}

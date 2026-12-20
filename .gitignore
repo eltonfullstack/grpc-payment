@@ -1,0 +1,11 @@
+.env
+*.log
+.DS_Store
+
+# Generated binaries
+/bin/
+/tmp/
+
+# IDE
+.idea/
+.vscode/
